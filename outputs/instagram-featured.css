@@ -1,0 +1,16 @@
+.instagram-featured{background:#111;padding:30px clamp(18px,5vw,76px) 48px;border-bottom:1px solid #ffffff24;letter-spacing:0}
+.instagram-featured-inner{max-width:1370px;margin:0 auto}
+.instagram-featured-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
+.instagram-featured-label{font-size:16px;color:#ff7a1a;margin:0 0 3px}
+.instagram-featured h2{font-size:42px;line-height:1.1;margin:0;overflow-wrap:anywhere}
+.instagram-profile-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1px solid #ff7a1a;border-radius:4px;background:#ff7a1a;color:#050505;font-size:21px;font-weight:700;text-decoration:none;text-align:center}
+.instagram-profile-link:hover{background:#fff;border-color:#fff}
+.instagram-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.instagram-featured-post{min-width:0;background:#191919;border:1px solid #ffffff24;overflow:hidden;border-radius:4px}
+.instagram-featured-image{display:block;aspect-ratio:1/1;background:#080808}
+.instagram-featured-image img{display:block;width:100%;height:100%;object-fit:contain}
+.instagram-featured-copy{padding:18px}
+.instagram-featured-copy h3{font-size:26px;line-height:1.15;min-height:60px;margin:0 0 10px;overflow-wrap:anywhere}
+.instagram-featured-copy a{display:inline-flex;align-items:center;min-height:44px;color:#ff9c4a;font-size:19px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.instagram-featured a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:680px){.instagram-featured-heading{align-items:flex-start;flex-direction:column;gap:16px}.instagram-featured h2{font-size:36px}.instagram-profile-link{width:100%;box-sizing:border-box}.instagram-featured-grid{grid-template-columns:1fr;gap:20px}.instagram-featured-copy h3{min-height:0}.instagram-featured{padding-top:24px;padding-bottom:32px}}
