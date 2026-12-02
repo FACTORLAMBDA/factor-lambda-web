@@ -221,13 +221,14 @@
       object-position: center top;
       filter: none;
     }
-    .member-card:nth-child(1) { --portrait-top: 1.27%; }
-    .member-card:nth-child(2) { --portrait-top: .55%; }
-    .member-card:nth-child(3), .member-card:nth-child(4) { --portrait-top: .15%; }
-    .member-card:nth-child(5) { --portrait-top: .35%; }
-    .member-card:nth-child(6) { --portrait-top: -1.08%; }
-    .member-card:nth-child(7) { --portrait-top: -.26%; }
-    .member-card:nth-child(8) { --portrait-top: -.16%; }
+    .member-card[data-member="joaquin"] { --portrait-top: 1.27%; }
+    .member-card[data-member="german"] { --portrait-top: .55%; }
+    .member-card[data-member="marc"], .member-card[data-member="david"] { --portrait-top: .15%; }
+    .member-card[data-member="gerson"] { --portrait-top: -5%; }
+    .member-card[data-member="ruben"] { --portrait-top: .35%; }
+    .member-card[data-member="javi"] { --portrait-top: -1.08%; }
+    .member-card[data-member="tamara"] { --portrait-top: -.26%; }
+    .member-card[data-member="ana"] { --portrait-top: -.16%; }
     .member-info {
       position: absolute;
       left: 0;
@@ -354,12 +355,12 @@
     <section class="hero">
       <div class="eyebrow">Nuestro equipo</div>
       <h1>Factor Lambda <span>crew</span></h1>
-      <p>Ocho perfiles especializados para cubrir cada fase del rendimiento: diagnosis, electronica, mecanica, escapes, banco de potencia, redes y atencion al cliente.</p>
+      <p>Nueve perfiles especializados para cubrir cada fase del rendimiento: diagnosis, electronica, mecanica, escapes, banco de potencia, redes y atencion al cliente.</p>
     </section>
 
     <section class="team">
       <div class="team-grid">
-        <article class="member-card">
+        <article class="member-card" data-member="joaquin">
           <div class="member-photo real-photo new-portrait joaquin-portrait">
             <img src="/assets/joaquin-crew-uniforme.png" alt="Joaquin Funez">
           </div>
@@ -368,16 +369,16 @@
             <div class="member-role">CEO Factor Lambda</div>
           </div>
         </article>
-        <article class="member-card">
+        <article class="member-card" data-member="german">
           <div class="member-photo real-photo crew-portrait">
             <img src="/assets/german-crew-uniforme.png" alt="Germán Fernández">
           </div>
           <div class="member-info">
             <div class="member-name"><span>Germán</span><strong>Fernández</strong></div>
-            <div class="member-role">Jefe de Taller</div>
+            <div class="member-role">COO</div>
           </div>
         </article>
-        <article class="member-card">
+        <article class="member-card" data-member="marc">
           <div class="member-photo real-photo new-portrait marc-portrait">
             <img src="/assets/marc-crew-uniforme.png" alt="Marc Gil">
           </div>
@@ -386,7 +387,7 @@
             <div class="member-role">Área Escapes · Mecánico</div>
           </div>
         </article>
-        <article class="member-card">
+        <article class="member-card" data-member="david">
           <div class="member-photo real-photo crew-portrait david-portrait">
             <img src="/assets/david-crew-uniforme.png" alt="David Flores">
           </div>
@@ -395,7 +396,16 @@
             <div class="member-role">Area Repro</div>
           </div>
         </article>
-        <article class="member-card">
+        <article class="member-card" data-member="gerson">
+          <div class="member-photo real-photo gerson-portrait">
+            <img src="/assets/gerson-calicho-equipo.jpeg" alt="Gerson Calicho">
+          </div>
+          <div class="member-info">
+            <div class="member-name"><span>Gerson</span><strong>Calicho</strong></div>
+            <div class="member-role">Jefe de taller</div>
+          </div>
+        </article>
+        <article class="member-card" data-member="ruben">
           <div class="member-photo real-photo ruben-photo">
             <img src="/assets/ruben-crew-uniforme-final.png" alt="Rubén Hernández">
           </div>
@@ -404,7 +414,7 @@
             <div class="member-role">RRSS · Comercial del concesionario</div>
           </div>
         </article>
-        <article class="member-card">
+        <article class="member-card" data-member="javi">
           <div class="member-photo real-photo new-portrait javi-portrait">
             <img src="/assets/javi-crew-uniforme.png" alt="Javi Torralbo">
           </div>
@@ -413,7 +423,7 @@
             <div class="member-role">Mecánico</div>
           </div>
         </article>
-        <article class="member-card">
+        <article class="member-card" data-member="tamara">
           <div class="member-photo real-photo tamara-photo">
             <img src="/assets/tamara-crew-uniforme.png" alt="Tamara Morillo">
           </div>
@@ -422,7 +432,7 @@
             <div class="member-role">Atención al cliente</div>
           </div>
         </article>
-        <article class="member-card">
+        <article class="member-card" data-member="ana">
           <div class="member-photo real-photo ana-portrait">
             <img src="/assets/ana-crew-uniforme.png" alt="Ana López">
           </div>
