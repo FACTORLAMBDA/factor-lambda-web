@@ -5,16 +5,17 @@
   }
   if(siteFooter&&!siteFooter.querySelector('.fl-design-credit')){
     const creditStyle=document.createElement('style');
-    creditStyle.textContent='.fl-design-credit{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:28px auto 0;padding:24px 16px 90px;border-top:1px solid #333;text-align:center}.fl-design-credit span{font:400 14px/1.4 Arial,sans-serif;color:#aaa}.fl-design-credit a{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;color:#ddd!important;font:400 14px/1.5 Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere}.fl-design-credit a:hover{text-decoration:underline}.fl-design-credit img{display:block;width:160px!important;max-width:100%;height:auto!important;object-fit:contain;border-radius:0}.fl-design-credit a:focus-visible{outline:2px solid #ff7a1a;outline-offset:6px}';
+    creditStyle.textContent='.fl-design-credit{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:16px auto 0;padding:16px 16px 90px;border-top:1px solid #333;text-align:center;white-space:nowrap}.fl-design-credit span{font:400 10px/1.4 Arial,sans-serif;color:#aaa}.fl-design-credit a{display:flex;flex-direction:row;align-items:center;gap:6px;max-width:100%;color:#ddd!important;font:400 10px/1.5 Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere}.fl-design-credit a:hover{text-decoration:underline}.fl-design-credit img{display:block;width:72px!important;max-width:100%;height:auto!important;object-fit:contain;border-radius:0}.fl-design-credit a:focus-visible{outline:2px solid #ff7a1a;outline-offset:6px}';
     document.head.append(creditStyle);
     const credit=document.createElement('div');credit.className='fl-design-credit';
-    credit.innerHTML='<span>Designed by</span><a href="https://www.thextentstudio.com" target="_blank" rel="noopener noreferrer"><img src="/assets/extent-studio-logo.png" alt="Extent Studio" width="521" height="175" loading="lazy"><span>www.thextentstudio.com</span></a>';
+    credit.innerHTML='<span>Designed by</span><a href="https://www.thextentstudio.com" target="_blank" rel="noopener noreferrer"><img src="/assets/extent-studio-transparent.png" alt="Extent Studio" width="521" height="175" loading="lazy"><span>www.thextentstudio.com</span></a>';
     siteFooter.append(credit);
   }
   if(siteFooter&&!siteFooter.querySelector('.fl-privacy-link')){
-    const legal=document.createElement('div');legal.className='fl-privacy-link';legal.style.cssText='text-align:center;padding:0 16px 90px;margin-top:-65px;position:relative';
+    const legal=document.createElement('div');legal.className='fl-privacy-link';legal.style.cssText='text-align:center;padding:12px 16px;position:relative';
     const link=document.createElement('a');link.href='/politica-de-privacidad.html';link.textContent='Política de privacidad';link.style.cssText='color:#ccc;font:400 14px/1.6 Arial,sans-serif;text-decoration:underline';legal.append(link);siteFooter.append(legal);
   }
+  if(siteFooter?.querySelector('.fl-design-credit'))siteFooter.append(siteFooter.querySelector('.fl-design-credit'));
   if(!document.querySelector('script[data-fl-agent]')){const agent=document.createElement('script');agent.src='/fl-agent.js';agent.dataset.flAgent='true';document.head.append(agent);}
   const headerStyle=document.createElement('style');
   headerStyle.textContent=`
