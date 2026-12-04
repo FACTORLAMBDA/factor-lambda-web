@@ -24,7 +24,8 @@ const {chromium} = require('C:/Users/RubénHernándezMurill/.cache/codex-runtime
       assert.equal(await page.locator('body > footer .fl-privacy-link a').getAttribute('href'),'/politica-de-privacidad.html');
       assert.match(await page.locator('.fl-site-hours').textContent(),/08:00h a 13:00h y de 14:00h a 17:00h/);
       assert.equal(await credit.locator('.fl-credit-logo').getAttribute('href'),'https://www.instagram.com/thextentstudio/');
-      assert.equal(await credit.locator('.fl-credit-web').getAttribute('href'),'https://www.thextentstudio.com');
+      assert.equal(await credit.locator('.fl-credit-web').getAttribute('href'),'https://www.thextentstudio.es');
+      assert.equal(await credit.locator('.fl-credit-web').textContent(),'www.thextentstudio.es');
       assert.equal(await credit.locator('.fl-credit-logo').textContent(),'extent.');
       assert.equal(await credit.locator('.fl-credit-logo').evaluate(e=>getComputedStyle(e).fontWeight),'900');
       assert.ok(await credit.evaluate(e=>e.parentElement.lastElementChild===e));
