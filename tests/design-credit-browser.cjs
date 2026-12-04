@@ -17,6 +17,7 @@ const {chromium} = require('C:/Users/RubénHernándezMurill/.cache/codex-runtime
     const browser=await chromium.connect(bs.wsEndpoint());
     for(const width of [320,390,1440]){
       const page=await browser.newPage({viewport:{width,height:900}});
+      await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:')?route.continue():route.abort());
       await page.goto('http://127.0.0.1:'+server.address().port+'/index.html',{waitUntil:'domcontentloaded'});
       const credit=page.locator('body > footer > .fl-design-credit');
       await credit.waitFor();assert.equal(await credit.count(),1);
@@ -29,10 +30,14 @@ const {chromium} = require('C:/Users/RubénHernándezMurill/.cache/codex-runtime
       assert.ok(await credit.evaluate(e=>{const label=e.querySelector(':scope > span').getBoundingClientRect(),img=e.querySelector('img').getBoundingClientRect(),url=e.querySelector('.fl-credit-web').getBoundingClientRect();return Math.abs(label.y+label.height/2-img.y-img.height/2)<2&&Math.abs(url.y+url.height/2-img.y-img.height/2)<2&&e.parentElement.lastElementChild===e;}));
       assert.ok(await credit.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}));
       await page.waitForTimeout(3000);await credit.scrollIntoViewIfNeeded();
-      await credit.screenshot({path:'output/design-credit-'+width+'.png'});
+      await page.addStyleTag({content:'html{scroll-behavior:auto!important}'});
+      await credit.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(500);
+      await page.screenshot({path:'output/design-credit-'+width+'.png'});
       await page.close();
     }
     const legal=await browser.newPage({viewport:{width:390,height:900}});
+    await legal.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:')?route.continue():route.abort());
     await legal.goto('http://127.0.0.1:'+server.address().port+'/politica-de-privacidad.html');
     assert.match(await legal.locator('main').textContent(),/FACTOR LAMBDA SL/);
     assert.match(await legal.locator('main').textContent(),/B67497925/);
