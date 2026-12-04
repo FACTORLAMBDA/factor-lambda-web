@@ -22,10 +22,11 @@ const {chromium} = require('C:/Users/RubénHernándezMurill/.cache/codex-runtime
       await credit.waitFor();assert.equal(await credit.count(),1);
       assert.equal(await page.locator('body > footer .fl-privacy-link a').getAttribute('href'),'/politica-de-privacidad.html');
       assert.match(await page.locator('.fl-site-hours').textContent(),/08:00h a 13:00h y de 14:00h a 17:00h/);
-      assert.equal(await credit.locator('a').getAttribute('href'),'https://www.thextentstudio.com');
+      assert.equal(await credit.locator('.fl-credit-logo').getAttribute('href'),'https://www.instagram.com/thextentstudio/');
+      assert.equal(await credit.locator('.fl-credit-web').getAttribute('href'),'https://www.thextentstudio.com');
       await credit.locator('img').evaluate(e=>{e.loading='eager';return e.decode();});
       assert.ok(await credit.locator('img').evaluate(img=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);return x.getImageData(0,0,1,1).data[3]===0;}));
-      assert.ok(await credit.evaluate(e=>{const label=e.querySelector(':scope > span').getBoundingClientRect(),img=e.querySelector('img').getBoundingClientRect(),url=e.querySelector('a span').getBoundingClientRect();return Math.abs(label.y+label.height/2-img.y-img.height/2)<2&&Math.abs(url.y+url.height/2-img.y-img.height/2)<2&&e.parentElement.lastElementChild===e;}));
+      assert.ok(await credit.evaluate(e=>{const label=e.querySelector(':scope > span').getBoundingClientRect(),img=e.querySelector('img').getBoundingClientRect(),url=e.querySelector('.fl-credit-web').getBoundingClientRect();return Math.abs(label.y+label.height/2-img.y-img.height/2)<2&&Math.abs(url.y+url.height/2-img.y-img.height/2)<2&&e.parentElement.lastElementChild===e;}));
       assert.ok(await credit.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}));
       await page.waitForTimeout(3000);await credit.scrollIntoViewIfNeeded();
       await credit.screenshot({path:'output/design-credit-'+width+'.png'});
