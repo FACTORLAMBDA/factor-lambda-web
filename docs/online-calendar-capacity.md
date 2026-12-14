@@ -1,7 +1,7 @@
 # Online Calendar Capacity
 
 Install `database/online-calendar-capacity.sql` after the existing calendar closures
-migration, before deploying the matching API changes. Installed in production on
+migration, then `database/calendar-shared-places.sql`, before deploying the matching API changes. Installed in production on
 2026-12-14. Existing appointments and financial records are not modified.
 
 - At most three active online bookings starting within each Madrid clock hour,
@@ -10,8 +10,12 @@ migration, before deploying the matching API changes. Installed in production on
 - Held and checkout-in-progress bookings count to prevent simultaneous payment
   attempts overselling capacity. Their existing expiration/release flow remains.
 - Existing resource restrictions and reprogramming collision rules still apply.
-- Confirmed manual entries block their full duration across public services.
-  Cancelled and archived entries do not block availability.
+- Manual and online entries each consume one of three simultaneous places for
+  their duration. Two overlapping manual entries leave one public place available.
+  A sweep across start/end boundaries blocks only intervals with three active
+  entries, not the combined count of sequential work. Cancelled and archived
+  entries do not consume places. Consultation resources share this capacity;
+  reprogramming remains exclusive.
 - Calendar closures block their configured intervals. Entries or closures whose
   title contains `Festivo`, `Festivos` or `Vacaciones` block every local day they
   touch, even when entered with a partial-day duration. Midnight end is exclusive.
@@ -25,4 +29,5 @@ enforces the limit and blocks under a transaction advisory lock. The public API
 fails closed if the rules cannot be read.
 
 Tests: `node tests/online-calendar-capacity.cjs`,
-`node tests/online-calendar-availability.cjs`, `node tests/direct-repro.cjs`.
+`node tests/calendar-shared-places.cjs`, `node tests/online-calendar-availability.cjs`,
+`node tests/direct-repro.cjs`.
