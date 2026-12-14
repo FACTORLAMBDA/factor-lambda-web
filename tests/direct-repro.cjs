@@ -19,6 +19,7 @@ global.fetch=async(url,options={})=>{
   if(parsed.pathname.includes('/rpc/')){const data=JSON.parse(options.body),name=parsed.pathname.split('/').pop();
    if(name==='fl_repro_pending')return response([]);
    if(name==='fl_repro_busy')return response(busy);
+   if(name==='fl_online_calendar_rules')return response({hourlyLimit:3,blocks:[],hours:[]});
    if(name==='fl_repro_hold'){assert.equal(data.p_config.pricing.totalCents,58400);assert.equal(data.p_config.pricing.dynoGrossCents,10000);held=true;q={id:data.p_id,version:data.p_version,customer:data.p_customer,vehicle:data.p_vehicle,config:data.p_config,stripe_mode:data.p_mode,status:'sent',total_cents:58400,base_cents:48400,notification_status:'pending'};return response(q);}
    if(name==='fl_repro_begin_checkout'){if(!held)throw Error('Not held');return emptyResponse();}
    if(name==='fl_repro_end_checkout')return emptyResponse();
