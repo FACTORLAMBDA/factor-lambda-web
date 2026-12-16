@@ -1,0 +1,12 @@
+.gallery{align-items:stretch}
+main h2{overflow-wrap:anywhere}
+.transformations .section-kicker{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;flex-wrap:wrap}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#080808;grid-row:auto}
+.news-card{min-height:0;justify-content:normal}
+.news-card::before{display:none}
+.news-card img{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#080808}
+.news-card:hover img{transform:none}
+.news-copy{padding:18px}
+.project-media{aspect-ratio:1/1}
+.project-media img{object-fit:contain}
+.project-card:hover .project-media img{transform:none}

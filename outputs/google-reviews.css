@@ -1,0 +1,20 @@
+#resenas{background:#101010;border-block:1px solid #292929;overflow:hidden}
+.reviews-head{display:flex;align-items:end;justify-content:space-between;gap:24px;max-width:1370px;margin:0 auto 24px}
+.reviews-head h2{margin:0 0 8px;font-size:38px;line-height:1.1;letter-spacing:0}
+.reviews-meta{font:15px/1.6 Arial,sans-serif;color:#c7c7c7;margin:0}
+.reviews-meta strong{color:#ff941f}.reviews-source{color:#ddd;font:14px/1.5 Arial,sans-serif;text-underline-offset:4px}
+.reviews-viewport{width:min(100%,1370px);margin:auto;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ff7a1a #222;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.reviews-track{display:flex;gap:16px;width:max-content;padding:0 0 14px}
+.google-review{box-sizing:border-box;width:320px;min-width:320px;height:254px;padding:22px;border:1px solid #363636;border-radius:6px;background:#1a1a1a;display:flex;flex-direction:column;gap:12px;white-space:normal}
+.google-review h3{margin:0;font:700 16px/1.4 Arial,sans-serif;color:#fff;overflow-wrap:anywhere;min-height:44px}
+.review-stars{font:20px/1 Arial,sans-serif;color:#fbbc04;letter-spacing:0}
+.google-review blockquote{margin:0;font:15px/1.55 Arial,sans-serif;color:#ddd;overflow-wrap:anywhere}
+.google-review>a{margin-top:auto;color:#b9c9df;font:12px/1.4 Arial,sans-serif;text-underline-offset:3px}
+.reviews-controls{max-width:1370px;margin:18px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reviews-controls button{width:42px;height:42px;display:grid;place-items:center;flex:none;border:1px solid #555;border-radius:4px;background:#181818;color:#fff;font:21px/1 Arial,sans-serif;cursor:pointer}
+.reviews-controls button:hover{border-color:#ff7a1a;color:#ff9b43}
+.reviews-controls label{font:14px/1.5 Arial,sans-serif;color:#ccc;margin-left:10px}
+.reviews-controls select{max-width:100%;width:250px;height:42px;border:1px solid #555;border-radius:4px;background:#181818;color:#fff;padding:0 12px;font:14px Arial,sans-serif}
+.reviews-controls button:focus-visible,.reviews-controls select:focus-visible,.reviews-source:focus-visible,.google-review a:focus-visible{outline:2px solid #ff7a1a;outline-offset:4px}
+.reviews-note{max-width:1370px;margin:16px auto 0;color:#969696;font:12px/1.6 Arial,sans-serif}
+@media(max-width:600px){.reviews-head{align-items:start;flex-direction:column;gap:12px}.reviews-head h2{font-size:30px}.google-review{width:272px;min-width:272px;height:280px;padding:18px}.reviews-controls label{margin-left:0}.reviews-controls select{width:100%}.reviews-note{font-size:11px}}
